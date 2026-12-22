@@ -1,0 +1,275 @@
+{
+  "title": "Sunsynk Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to your Sunsynk dongle",
+        "description": "Enter the address of the Sunsynk dongle on your home network. It only reads to begin with. You can allow changes later in the settings.",
+        "data": {
+          "host": "Dongle IP address",
+          "address": "Modbus unit ID"
+        },
+        "data_description": {
+          "host": "You can find it in your router. Give the dongle a fixed address there.",
+          "address": "Leave this at 1 unless your installer changed it."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the dongle's address",
+        "description": "The new address must lead to the same inverter.",
+        "data": {
+          "host": "Dongle IP address",
+          "address": "Modbus unit ID"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter just the IP address, such as 192.168.1.20.",
+      "cannot_connect": "The dongle didn't answer. Check its address and that it's on the network.",
+      "invalid_response": "The dongle answered with something unexpected. It may not support local reading, or the inverter may be a different type.",
+      "wrong_inverter": "That address leads to a different inverter."
+    },
+    "abort": {
+      "already_configured": "This inverter is already set up.",
+      "unchanged": "The address hasn't changed.",
+      "reconfigure_successful": "The new address is in use."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sunsynk Local settings",
+        "data": {
+          "poll_interval": "Read everything every (seconds)",
+          "live_interval": "Extra power readings every (seconds)",
+          "allow_changes": "Allow changes to the inverter"
+        },
+        "data_description": {
+          "poll_interval": "15 to 300. Use a longer time if the dongle misses readings.",
+          "live_interval": "Reads just power and battery in between. Only works when everything is read every 30 seconds. 0 turns it off.",
+          "allow_changes": "Adds four controls: slot 1 target, slot 1 charge source, slot 6 target and max charge current. Turn this on only when nothing else, such as SolarSynkV3, is changing the inverter."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_soc": {
+        "name": "Battery SOC"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "battery_current": {
+        "name": "Battery current"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "grid_frequency": {
+        "name": "Grid frequency"
+      },
+      "inverter_power": {
+        "name": "Inverter power"
+      },
+      "inverter_frequency": {
+        "name": "Inverter frequency"
+      },
+      "pv1_power": {
+        "name": "PV1 power"
+      },
+      "pv1_voltage": {
+        "name": "PV1 voltage"
+      },
+      "pv1_current": {
+        "name": "PV1 current"
+      },
+      "pv2_power": {
+        "name": "PV2 power"
+      },
+      "pv2_voltage": {
+        "name": "PV2 voltage"
+      },
+      "pv2_current": {
+        "name": "PV2 current"
+      },
+      "grid_voltage": {
+        "name": "Grid voltage"
+      },
+      "inverter_voltage": {
+        "name": "Inverter voltage"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "grid_ct_power": {
+        "name": "Grid CT power"
+      },
+      "pv_power": {
+        "name": "PV power"
+      },
+      "battery_charge_power": {
+        "name": "Battery charge power"
+      },
+      "battery_discharge_power": {
+        "name": "Battery discharge power"
+      },
+      "last_report": {
+        "name": "Last report"
+      },
+      "dc_transformer_temperature": {
+        "name": "DC transformer temperature"
+      },
+      "radiator_temperature": {
+        "name": "Radiator temperature"
+      },
+      "inverter_current": {
+        "name": "Inverter current"
+      },
+      "load_power": {
+        "name": "Load power"
+      },
+      "load_frequency": {
+        "name": "Load frequency"
+      },
+      "total_battery_charge": {
+        "name": "Total battery charge"
+      },
+      "total_battery_discharge": {
+        "name": "Total battery discharge"
+      },
+      "total_grid_import": {
+        "name": "Total grid import"
+      },
+      "total_grid_export": {
+        "name": "Total grid export"
+      },
+      "total_load_energy": {
+        "name": "Total load energy"
+      },
+      "total_pv_energy": {
+        "name": "Total PV energy"
+      },
+      "day_battery_charge": {
+        "name": "Day battery charge"
+      },
+      "day_battery_discharge": {
+        "name": "Day battery discharge"
+      },
+      "day_grid_import": {
+        "name": "Day grid import"
+      },
+      "day_grid_export": {
+        "name": "Day grid export"
+      },
+      "day_load_energy": {
+        "name": "Day load energy"
+      },
+      "day_pv_energy": {
+        "name": "Day PV energy"
+      },
+      "rated_power": {
+        "name": "Rated power"
+      },
+      "battery_capacity": {
+        "name": "Battery capacity"
+      },
+      "battery_max_charge_current": {
+        "name": "Battery max charge current"
+      },
+      "battery_max_discharge_current": {
+        "name": "Battery max discharge current"
+      },
+      "battery_shutdown_capacity": {
+        "name": "Battery shutdown capacity"
+      },
+      "battery_restart_capacity": {
+        "name": "Battery restart capacity"
+      },
+      "battery_low_capacity": {
+        "name": "Battery low capacity"
+      },
+      "grid_charge_current": {
+        "name": "Grid charge current"
+      },
+      "max_sell_power": {
+        "name": "Max sell power"
+      },
+      "battery_charging_voltage": {
+        "name": "Battery charging voltage"
+      },
+      "battery_charge_limit_current": {
+        "name": "Battery charge limit current"
+      },
+      "battery_discharge_limit_current": {
+        "name": "Battery discharge limit current"
+      },
+      "grid_import_power": {
+        "name": "Grid import power"
+      },
+      "grid_export_power": {
+        "name": "Grid export power"
+      },
+      "inverter_time": {
+        "name": "Inverter time"
+      },
+      "overall_state": {
+        "name": "Overall state"
+      },
+      "fault": {
+        "name": "Fault"
+      },
+      "timer": {
+        "name": "Timer"
+      },
+      "load_limit": {
+        "name": "Load limit"
+      },
+      "grid_current": {
+        "name": "Grid current"
+      }
+    },
+    "binary_sensor": {
+      "grid_connected": {
+        "name": "Grid connected"
+      },
+      "grid_charge_enabled": {
+        "name": "Grid charge enabled"
+      },
+      "priority_load": {
+        "name": "Priority load"
+      },
+      "solar_export": {
+        "name": "Solar export"
+      },
+      "use_timer": {
+        "name": "Use timer"
+      }
+    },
+    "number": {
+      "slot1_target": {
+        "name": "Slot 1 target"
+      },
+      "slot6_target": {
+        "name": "Slot 6 target"
+      },
+      "max_charge_current": {
+        "name": "Max charge current"
+      }
+    },
+    "select": {
+      "slot1_charge_source": {
+        "name": "Slot 1 charge source"
+      }
+    }
+  },
+  "issues": {
+    "wrong_inverter": {
+      "title": "A different inverter answered for {name}",
+      "description": "The dongle at this address is connected to a different inverter, so nothing is being read or changed. Check the address under Reconfigure."
+    }
+  }
+}
